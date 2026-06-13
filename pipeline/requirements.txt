@@ -1,0 +1,10 @@
+# Open-data → DAFS bridge pipeline
+numpy
+pandas
+nibabel                 # load CT / mask NIfTI volumes
+
+# --- Heavy, optional: the segmentation tools that feed the bridge ---
+# Install separately; a GPU is recommended for reasonable speed.
+# TotalSegmentator      # organ / vertebra / tissue masks  (tissue_types task is NON-COMMERCIAL)
+# comp2comp             # accurate VAT/SAT + Agatston at L3
+# pyradiomics           # optional extra HU/volume/area features from arbitrary masks

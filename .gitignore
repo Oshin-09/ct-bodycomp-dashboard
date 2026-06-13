@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv*/
+env/
+
+# App runtime artifacts
+db/
+cache-directory/
+_seg_work/
+*.duckdb
+*.duckdb.wal
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Raw imaging data — never commit PHI or large scans
+*.dcm
+*.nii
+*.nii.gz
+DICOM/
+
+# NOTE: cohort CSVs may contain PHI. Only commit de-identified / synthetic samples.
