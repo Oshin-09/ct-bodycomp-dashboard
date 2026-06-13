@@ -1,6 +1,7 @@
 """
 CT Scan Assistant — FastAPI backend powered by Ollama (local LLM).
 """
+from __future__ import annotations
 
 import logging
 import os

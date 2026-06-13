@@ -1,6 +1,7 @@
 """
 ML.py — Supervised learning tab for the CT Scan Dashboard.
 """
+from __future__ import annotations
 
 import os
 import re
@@ -607,7 +608,7 @@ def register_callback_ML(app):
                              if len(parsed) else "PatientAge  (unparseable)")
                 elif col == "PatientSex":
                     dist = df_meta[col].dropna().value_counts()
-                    label = f"PatientSex  (M/F — {', '.join(f'{v}:{n}' for v,n in dist.items()[:3])})"
+                    label = f"PatientSex  (M/F — {', '.join(f'{v}:{n}' for v,n in list(dist.items())[:3])})"
                 else:
                     n_unique = df_meta[col].nunique()
                     dtype    = "categorical" if df_meta[col].dtype == object else "numeric"

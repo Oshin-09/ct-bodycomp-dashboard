@@ -28,3 +28,6 @@ _seg_work/
 DICOM/
 
 # NOTE: cohort CSVs may contain PHI. Only commit de-identified / synthetic samples.
+
+# pytest
+.pytest_cache/

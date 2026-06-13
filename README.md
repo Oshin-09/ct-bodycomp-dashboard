@@ -1,5 +1,9 @@
 # CT Body-Composition Analysis Dashboard
 
+[![CI](https://github.com/Oshin-09/ct-bodycomp-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Oshin-09/ct-bodycomp-dashboard/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 An end-to-end platform for exploring whole-body **CT body-composition data** —
 from raw CT scans through AI segmentation to an interactive multi-tab analytics
 dashboard with machine learning and an LLM assistant.
@@ -52,7 +56,20 @@ so you can analyze datasets like TotalSegmentator-v2, SAROS, or VerSe.
 
 ---
 
+## Screenshots
+
+> _Add screenshots once you've run the app with data._ Drop PNGs into
+> `docs/screenshots/` and reference them here, e.g.
+> `![Body composition tab](docs/screenshots/body-composition.png)`.
+
+Good ones to capture: the **Body composition** tab (cards + violin plot), the
+**Coverage matrix** heatmap, and the **Clustering** view.
+
+---
+
 ## Architecture
+
+![Architecture diagram](docs/architecture.svg)
 
 ```
                 ┌─────────────────────────────────────────────┐
@@ -162,6 +179,28 @@ Roadmap highlights: DICOM ingest + de-identification, validated/version-controll
 thresholds, leak-free ML with honest metrics, and the SaMD compliance path (FDA
 510(k) / EU MDR Class IIa + AI Act). Full detail in
 [`docs/Regulatory_Roadmap.md`](docs/Regulatory_Roadmap.md).
+
+---
+
+## Testing & development
+
+```bash
+make help            # list all targets
+make install         # runtime dependencies
+make dev             # test dependencies (pytest)
+make test            # run the unit suite
+make pipeline-test   # bridge self-test (no downloads)
+make run             # launch the dashboard
+```
+
+Tests live in [`tests/`](tests/) and cover the column parser, exact tissue
+resolution (the VAT/SAT fix), patient-id logic, slab pivoting, and the open-data
+bridge. **CI** runs the full suite on Python **3.9 and 3.11** on every push
+(see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+```bash
+pytest -q            # 27 tests
+```
 
 ---
 

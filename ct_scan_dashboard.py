@@ -1,4 +1,5 @@
 # CT Scan Analysis Dashboard — DuckDB + Advanced Stats + PDF Export
+from __future__ import annotations
 import io
 import base64
 import numpy as np

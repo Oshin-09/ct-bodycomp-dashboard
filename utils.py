@@ -3,6 +3,7 @@ utils.py — Shared parsing and classification utilities for the CT Scan Dashboa
 
 Imported by ct_scan_dashboard.py and ML.py.
 """
+from __future__ import annotations
 
 import re
 import pandas as pd
@@ -59,16 +60,23 @@ TISSUE_COLOR_MAP = {
 }
 
 
-def _flatten(d, prefix=""):
-    """Recursively flatten TISSUE_DEFINITIONS → {tissue_key: top_level_group}."""
+def _flatten(d, top=None):
+    """Recursively flatten TISSUE_DEFINITIONS → {tissue_key: top_level_group}.
+
+    The stored value is always the OUTERMOST group key (e.g. "Muscle Group"),
+    never a nested sub-group (e.g. "Major Muscles"), so it matches
+    TISSUE_COLOR_MAP and the dropdown's top-level group headers. (A previous
+    version stored the sub-group, which silently dropped muscle/organ/bone
+    tissues from the dropdown and broke their colours.)
+    """
     out = {}
     for group, val in d.items():
-        label = f"{prefix}{group}" if not prefix else f"{prefix} — {group}"
+        top_group = top if top is not None else group
         if isinstance(val, dict):
-            out.update(_flatten(val, prefix=label))
+            out.update(_flatten(val, top=top_group))
         else:
             for t in val:
-                out[t] = group   # store top-level group for colour lookup
+                out[t] = top_group
     return out
 
 

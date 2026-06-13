@@ -5,6 +5,7 @@ Uses a single persistent connection protected by a threading.Lock so that
 concurrent Dash callbacks (which all fire simultaneously after upload) never
 race each other for the file lock.
 """
+from __future__ import annotations
 import threading
 import duckdb
 import pandas as pd
